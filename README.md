@@ -1,4 +1,19 @@
-# BioLink — Personal Bio Page Builder
+# 🔗 BioLink — Personal Bio Page Builder
+
+<div align="center">
+
+![Status](https://img.shields.io/badge/status-production%20ready-success)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Node](https://img.shields.io/badge/node-22.22.2-green)
+![License](https://img.shields.io/badge/license-MIT-orange)
+
+**Create stunning bio pages with custom links, social profiles, and beautiful glassmorphism themes**
+
+[Quick Start](#-quick-start) • [Features](#-features) • [Demo](#-demo) • [Deploy](#-deployment)
+
+</div>
+
+---
 
 A modern, production-ready fullstack application for creating beautiful personal bio pages with custom links, social media profiles, and unique themes.
 

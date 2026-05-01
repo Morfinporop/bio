@@ -65,9 +65,28 @@ app.use('/api/public', publicRoutes);
 const DIST_DIR = path.join(__dirname, '../dist');
 if (fs.existsSync(DIST_DIR)) {
   app.use(express.static(DIST_DIR));
-  // SPA fallback - all non-API routes serve index.html
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(DIST_DIR, 'index.html'));
+  
+  // SPA fallback - serve index.html for all non-API, non-upload, non-health routes
+  app.use((req, res, next) => {
+    // Skip if it's an API route, upload, or health check
+    if (req.path.startsWith('/api/') || 
+        req.path.startsWith('/uploads/') || 
+        req.path === '/health') {
+      return next();
+    }
+    
+    // Skip if it's a static file (has extension)
+    const hasExtension = path.extname(req.path) !== '';
+    if (hasExtension) {
+      return next();
+    }
+    
+    // Serve index.html for SPA routes
+    res.sendFile(path.join(DIST_DIR, 'index.html'), (err) => {
+      if (err) {
+        res.status(500).send('Error loading page');
+      }
+    });
   });
 } else {
   app.get('/', (req, res) => {
