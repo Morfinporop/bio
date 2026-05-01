@@ -53,6 +53,25 @@ const uploadBg = multer({
   }
 });
 
+const musicStorage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, UPLOADS_DIR),
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    cb(null, `${req.userId}-music-${Date.now()}${ext}`);
+  }
+});
+
+const uploadMusic = multer({
+  storage: musicStorage,
+  limits: { fileSize: 15 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const allowed = ['.mp3', '.wav', '.ogg', '.m4a'];
+    const ext = path.extname(file.originalname).toLowerCase();
+    if (allowed.includes(ext)) cb(null, true);
+    else cb(new Error('Only audio files allowed'));
+  }
+});
+
 const router = Router();
 
 // Get own profile
@@ -112,6 +131,32 @@ router.post('/bg-image', authMiddleware, uploadBg.single('bg_image'), (req, res)
   }
 });
 
+// Upload custom background
+router.post('/custom-bg', authMiddleware, uploadBg.single('custom_bg'), (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
+    const bgUrl = `/uploads/${req.file.filename}`;
+    db.prepare(`UPDATE theme_settings SET bg_custom_image = ?, updated_at = datetime('now') WHERE user_id = ?`)
+      .run(bgUrl, req.userId);
+    res.json({ bg_custom_image: bgUrl });
+  } catch (err) {
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// Upload music
+router.post('/music', authMiddleware, uploadMusic.single('music'), (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
+    const musicUrl = `/uploads/${req.file.filename}`;
+    db.prepare(`UPDATE theme_settings SET music_url = ?, updated_at = datetime('now') WHERE user_id = ?`)
+      .run(musicUrl, req.userId);
+    res.json({ music_url: musicUrl });
+  } catch (err) {
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 // Get theme settings
 router.get('/theme', authMiddleware, (req, res) => {
   try {
@@ -127,9 +172,14 @@ router.get('/theme', authMiddleware, (req, res) => {
 router.put('/theme', authMiddleware, (req, res) => {
   try {
     const {
-      bg_type, bg_gradient, bg_color, bg_image_url, bg_overlay_opacity,
+      bg_type, bg_gradient, bg_color, bg_image_url, bg_overlay_opacity, bg_custom_image,
       card_opacity, card_blur, card_border_radius, card_shadow, card_glow,
-      button_style, button_radius, spacing, animation, accent_color, custom_css
+      card_width, card_max_width, card_padding, card_margin_top, card_margin_bottom,
+      card_border_width, card_border_color,
+      button_style, button_radius, button_padding_y, button_padding_x,
+      button_font_size, button_font_weight, button_border_width,
+      spacing, animation, accent_color, custom_css,
+      music_url, music_autoplay, music_loop, music_volume
     } = req.body;
 
     // Sanitize custom_css: remove dangerous patterns
@@ -141,11 +191,15 @@ router.put('/theme', authMiddleware, (req, res) => {
 
     db.prepare(`
       UPDATE theme_settings SET
-        bg_type = ?, bg_gradient = ?, bg_color = ?, bg_image_url = ?,
-        bg_overlay_opacity = ?, card_opacity = ?, card_blur = ?,
-        card_border_radius = ?, card_shadow = ?, card_glow = ?,
-        button_style = ?, button_radius = ?, spacing = ?, animation = ?,
-        accent_color = ?, custom_css = ?, updated_at = datetime('now')
+        bg_type = ?, bg_gradient = ?, bg_color = ?, bg_image_url = ?, bg_overlay_opacity = ?, bg_custom_image = ?,
+        card_opacity = ?, card_blur = ?, card_border_radius = ?, card_shadow = ?, card_glow = ?,
+        card_width = ?, card_max_width = ?, card_padding = ?, card_margin_top = ?, card_margin_bottom = ?,
+        card_border_width = ?, card_border_color = ?,
+        button_style = ?, button_radius = ?, button_padding_y = ?, button_padding_x = ?,
+        button_font_size = ?, button_font_weight = ?, button_border_width = ?,
+        spacing = ?, animation = ?, accent_color = ?, custom_css = ?,
+        music_url = ?, music_autoplay = ?, music_loop = ?, music_volume = ?,
+        updated_at = datetime('now')
       WHERE user_id = ?
     `).run(
       bg_type || 'gradient',
@@ -153,17 +207,34 @@ router.put('/theme', authMiddleware, (req, res) => {
       bg_color || '#0a0a0a',
       bg_image_url || '',
       bg_overlay_opacity ?? 0.5,
+      bg_custom_image || '',
       card_opacity ?? 0.15,
       card_blur ?? 12,
       card_border_radius ?? 16,
       card_shadow || 'lg',
       card_glow ? 1 : 0,
+      card_width ?? 600,
+      card_max_width ?? 600,
+      card_padding ?? 32,
+      card_margin_top ?? 48,
+      card_margin_bottom ?? 48,
+      card_border_width ?? 1,
+      card_border_color || 'rgba(255,255,255,0.1)',
       button_style || 'glass',
       button_radius ?? 12,
+      button_padding_y ?? 14,
+      button_padding_x ?? 24,
+      button_font_size ?? 16,
+      button_font_weight ?? 500,
+      button_border_width ?? 1,
       spacing || 'normal',
       animation || 'fade',
       accent_color || '#22c55e',
       safeCss,
+      music_url || '',
+      music_autoplay ? 1 : 0,
+      music_loop ? 1 : 0,
+      music_volume ?? 0.5,
       req.userId
     );
 

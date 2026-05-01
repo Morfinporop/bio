@@ -49,6 +49,16 @@ export const profileApi = {
     fd.append('bg_image', file);
     return api.post('/profile/bg-image', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
   },
+  uploadCustomBg: (file: File) => {
+    const fd = new FormData();
+    fd.append('custom_bg', file);
+    return api.post('/profile/custom-bg', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+  },
+  uploadMusic: (file: File) => {
+    const fd = new FormData();
+    fd.append('music', file);
+    return api.post('/profile/music', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+  },
   getTheme: () => api.get('/profile/theme'),
   updateTheme: (data: Partial<ThemeSettings>) => api.put('/profile/theme', data),
   getLinks: () => api.get('/profile/links'),
@@ -107,17 +117,34 @@ export interface ThemeSettings {
   bg_color: string;
   bg_image_url: string;
   bg_overlay_opacity: number;
+  bg_custom_image: string;
   card_opacity: number;
   card_blur: number;
   card_border_radius: number;
   card_shadow: string;
   card_glow: boolean | number;
+  card_width: number;
+  card_max_width: number;
+  card_padding: number;
+  card_margin_top: number;
+  card_margin_bottom: number;
+  card_border_width: number;
+  card_border_color: string;
   button_style: string;
   button_radius: number;
+  button_padding_y: number;
+  button_padding_x: number;
+  button_font_size: number;
+  button_font_weight: number;
+  button_border_width: number;
   spacing: string;
   animation: string;
   accent_color: string;
   custom_css: string;
+  music_url: string;
+  music_autoplay: boolean | number;
+  music_loop: boolean | number;
+  music_volume: number;
 }
 
 export interface PublicProfile {

@@ -35,9 +35,26 @@ export function DashboardPage() {
 
   const publicUrl = `${window.location.origin}/u/${user?.username}`;
 
-  const copyUrl = () => {
-    navigator.clipboard.writeText(publicUrl);
-    toast.success('Link copied!');
+  const copyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(publicUrl);
+      toast.success('Link copied to clipboard!');
+    } catch (err) {
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea');
+      textArea.value = publicUrl;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        toast.success('Link copied to clipboard!');
+      } catch {
+        toast.error('Failed to copy link');
+      }
+      document.body.removeChild(textArea);
+    }
   };
 
   if (loading) {

@@ -4,7 +4,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { ProfileTab } from '@/components/editor/ProfileTab';
 import { LinksTab } from '@/components/editor/LinksTab';
 import { SocialsTab } from '@/components/editor/SocialsTab';
-import { ThemeTab } from '@/components/editor/ThemeTab';
+import { ThemeTab } from '@/components/editor/ThemeTabAdvanced';
 import { BioPreview } from '@/components/BioPreview';
 import { profileApi, ProfileData, LinkData, SocialLink, ThemeSettings } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';

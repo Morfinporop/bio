@@ -1,37 +1,36 @@
 import { Link } from 'react-router-dom';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Button } from '@/components/ui/Button';
-import { Ticker } from '@/components/ui/Ticker';
 import { useAuthStore } from '@/store/authStore';
 
 const FEATURES = [
   {
-    icon: '🎨',
+    icon: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>,
     title: 'Visual Constructor',
     desc: 'Full drag-and-drop visual editor with live preview. Customize every pixel of your bio page.'
   },
   {
-    icon: '🔗',
+    icon: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>,
     title: 'Smart Links',
     desc: 'Add, sort and manage unlimited links. Track clicks with built-in analytics.'
   },
   {
-    icon: '👁️',
+    icon: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>,
     title: 'View Counter',
     desc: 'See how many people visited your bio page with a real-time view counter.'
   },
   {
-    icon: '⚡',
+    icon: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>,
     title: 'Custom CSS',
     desc: 'Power user? Write your own CSS to fully customize your page without touching others.'
   },
   {
-    icon: '📱',
+    icon: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>,
     title: 'Mobile First',
     desc: 'Every bio page looks perfect on any device — phone, tablet or desktop.'
   },
   {
-    icon: '🔒',
+    icon: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>,
     title: 'Secure & Fast',
     desc: 'JWT auth, rate limiting, and optimized delivery for the fastest possible load times.'
   }
@@ -44,23 +43,7 @@ export function HomePage() {
     <div className="min-h-screen bg-[#050505] text-white">
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-        {/* Animated background */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-green-500/5 rounded-full blur-[120px] animate-pulse-slow" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-green-500/3 rounded-full blur-[100px] animate-pulse-slow" style={{ animationDelay: '2s' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-green-500/2 rounded-full blur-[150px]" />
-          {/* Grid */}
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'linear-gradient(rgba(34,197,94,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.03) 1px, transparent 1px)',
-            backgroundSize: '60px 60px'
-          }} />
-        </div>
-
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/20 bg-green-500/5 text-green-400 text-sm mb-8 backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            Link-in-bio page builder
-          </div>
 
           <h1 className="text-5xl sm:text-7xl font-bold tracking-tight mb-6">
             <span className="text-white">Your Digital</span>
@@ -140,9 +123,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Ticker */}
-      <Ticker />
-
       {/* Features */}
       <section className="py-24 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
@@ -154,7 +134,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {FEATURES.map((f) => (
               <GlassCard key={f.title} className="p-6" hover>
-                <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-xl mb-4">
+                <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center text-green-400 mb-4">
                   {f.icon}
                 </div>
                 <h3 className="text-white font-semibold mb-2">{f.title}</h3>
@@ -191,8 +171,6 @@ export function HomePage() {
           © 2024 <span className="text-green-500/60">BioLink</span> — Personal Bio Page Builder
         </p>
       </footer>
-
-      <Ticker />
     </div>
   );
 }
